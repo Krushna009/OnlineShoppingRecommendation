@@ -37,5 +37,10 @@ public class ProductServicesImpl implements ProductServices
 	{
 		return productRepo.getAllProduct();
 	}
+	@Override
+	public List<ProductModel> getProductByCategory(String category) {
+		// TODO Auto-generated method stub
+		return productRepo.findAllCategory(category);
+	}
 	
 }

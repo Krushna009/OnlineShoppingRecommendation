@@ -12,20 +12,21 @@ import org.springframework.stereotype.Repository;
 @Repository("ProductRepo")
 public class ProductRepoImpl implements ProductRepo
 {
+	
 	@Autowired
 	JdbcTemplate jdbcTemplate;
 	@Override
 	public boolean isAddProduct(ProductModel productModel) 
 	{
-		int value = jdbcTemplate.update("insert into product (product_name,category,price,description,image,stock,category_id) values(?,?,?,?,?,?,?)",
+		int value = jdbcTemplate.update("insert into product (product_name,category,price,description,image,stock) values(?,?,?,?,?,?)",
 		new Object[] {
 				productModel.getName(),
 				productModel.getCategory(),
 				productModel.getPrice(),
 				productModel.getDescription(),
 				productModel.getImage(),
-				productModel.getStock(),
-				productModel.getCategoryId()
+				productModel.getStock()
+	
 		});
 		return value>0?true:false;
 	}
@@ -46,20 +47,19 @@ public class ProductRepoImpl implements ProductRepo
 	@Override
 	public boolean isDeleteProduct(int pid) 
 	{
-		  String sql = "DELETE FROM product WHERE product_id=?";
+		  String sql = "delete from product where product_id=?";
 	        int result = jdbcTemplate.update(sql, pid);
 	        return result > 0;
 	}
-
 	@Override
 	public ProductModel getProductById(int pid) 
 	{
-		 String sql = "SELECT * FROM product WHERE product_id=?";
-	        return jdbcTemplate.queryForObject(sql, new Object[]{pid}, new RowMapper<ProductModel>() {
-	           
+		 String sql = "select *from product where product_id=?";
+	        return jdbcTemplate.queryForObject(sql, new Object[]{pid}, new RowMapper<ProductModel>() 
+	        {
 				@Override
-				public ProductModel mapRow(ResultSet rs, int rowNum) throws SQLException {
-					
+				public ProductModel mapRow(ResultSet rs, int rowNum) throws SQLException 
+				{
 					ProductModel p = new ProductModel();
 	                p.setProductId(rs.getInt("product_id"));
 	                p.setName(rs.getString("name"));
@@ -73,13 +73,15 @@ public class ProductRepoImpl implements ProductRepo
 	@Override
 	public List<ProductModel> getAllProduct() 
 	{
-		 String sql = "SELECT * FROM product";
+		 String sql = "select *from product";
 	        return jdbcTemplate.query(sql, new RowMapper<ProductModel>() {
 	            @Override
-	            public ProductModel mapRow(ResultSet rs, int rowNum) throws SQLException {
-	                ProductModel p = new ProductModel();
+	            public ProductModel mapRow(ResultSet rs, int rowNum) throws SQLException 
+	            {
+	            	ProductModel p = new ProductModel();
 	                p.setProductId(rs.getInt("product_id"));
 	                p.setName(rs.getString("product_name"));
+	                p.setCategory(rs.getString("category"));
 	                p.setDescription(rs.getString("description"));
 	                p.setPrice(rs.getDouble("price"));
 	                p.setImage(rs.getString("image"));
@@ -87,5 +89,29 @@ public class ProductRepoImpl implements ProductRepo
 	                return p;
 	            }
 	        });
+	}
+	@Override
+	public List<ProductModel> findAllCategory(String category) 
+	{
+		String sql = "select *from product where category = ?";
+        return jdbcTemplate.query(sql, new Object[]{category}, new RowMapper<ProductModel>()
+        {
+
+			@Override
+			public ProductModel mapRow(ResultSet rs, int rowNum) throws SQLException 
+			{
+				ProductModel prd = new ProductModel();	
+				prd.setProductId(rs.getInt("product_id"));
+                prd.setName(rs.getString("product_name"));
+                prd.setCategory(rs.getString("category"));
+                prd.setDescription(rs.getString("description"));
+                prd.setPrice(rs.getDouble("price"));
+                prd.setImage(rs.getString("image"));
+                prd.setStock(rs.getInt("stock"));
+				return prd;
+			}
+        	
+        });
+	
 	}
 }

@@ -11,7 +11,7 @@ public class UserModel
 	private String name;
 	private String email;
 	private String password;
-	private String contact		;
+	private String contact;
 	private String address;
     private String role;
 }

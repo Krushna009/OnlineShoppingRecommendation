@@ -27,7 +27,7 @@ body {
 
 /* Sidebar */
 .sidebar {
-	height: 100vh;
+	min-height: 500px;
 	background: #343a40;
 	padding-top: 20px;
 }
@@ -67,7 +67,7 @@ footer {
 	<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
 		<div class="container-fluid">
 
-			<a class="navbar-brand fw-bold" href="#">SmartShop Admin</a>
+			<a class="navbar-brand fw-bold" href="#">ArthSetu</a>
 
 			<button class="navbar-toggler" type="button"
 				data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -79,15 +79,16 @@ footer {
 
 				<ul class="navbar-nav">
 
-					<li class="nav-item"><a class="nav-link" href="#">Dashboard</a>
+					<li class="nav-item"><a class="nav-link" href="dashBoard">Dashboard</a>
 					</li>
 
-					<li class="nav-item"><a class="nav-link" href="#">Products</a>
+					<li class="nav-item"><a class="nav-link" href="viewProduct">Products</a>
 					</li>
 
-					<li class="nav-item"><a class="nav-link" href="#">Orders</a></li>
+					<li class="nav-item"><a class="nav-link" href="UserPage">Category</a></li>
 
-					<li class="nav-item"><a class="nav-link" href="#">Users</a></li>
+					<li class="nav-item"><a class="nav-link" href="viewUsers">Users</a></li>
+					<li class="nav-item"><a class="nav-link" href="contacts">Contacts</a></li>
 
 					<li class="nav-item"><a class="btn btn-danger btn-sm ms-3"
 						href="logout">Logout</a></li>
@@ -111,18 +112,28 @@ footer {
 
 				<h5 class="text-white text-center mb-4">Admin Panel</h5>
 
-				<a href="#">Dashboard</a> <a href="<c:url value='AddProduct'/>">Add
-					Product</a> <a data-bs-toggle="collapse" href="#manageMenu"
-					role="button"> Manage Products ▼ </a>
+				<a href="dashBoard">Dashboard</a> 
+				<a data-bs-toggle="collapse" href="#manageMenu" role="button"> Manage Products ▼ </a>
 
 				<div class="collapse" id="manageMenu">
-
+					<a href="<c:url value='AddProduct'/>" style="padding-left: 40px;">Add Product</a>
 					<a href="<c:url value='viewProduct'/>" style="padding-left: 40px;">View Products </a> 
-					<a href="<c:url value='updateProductPage'/>"style="padding-left: 40px;"> Update Product </a> 
-					<a href="<c:url value='deleteProductPage'/>" style="padding-left: 40px;"> Delete Product </a>
+					<a href="<c:url value='updateProduct'/>" style="padding-left: 40px;"> Update Product </a> 
+					<a href="<c:url value='deleteProduct'/>"style="padding-left: 40px;"> Delete Product </a>
 
 				</div>
-				<a href="#">Orders</a> <a href="#">Users</a> <a href="#">Reports</a>
+				<a data-bs-toggle="collapse" href="#manageMenu" role="button"> Manage Category ▼ </a>
+
+				<div class="collapse" id="manageMenu">
+					<a href="<c:url value='addCategory'/>" style="padding-left: 40px;">Add Category</a> 
+					<a href="<c:url value='viewCategory'/>" style="padding-left: 40px;">View Category</a> 
+					<a href="<c:url value='updateCategory'/>" style="padding-left: 40px;"> Update Category </a> 
+					<a href="<c:url value='deleteCategory'/>" style="padding-left: 40px;"> Update Category </a> 
+
+				</div>
+				<a href="#">Orders</a> 
+				<a href="viewUsers">Users</a> 
+				<a href="#">Reports</a>
 
 			</div>
 
@@ -138,13 +149,23 @@ footer {
 
 						<div class="card p-3 text-center">
 
-							<h5>Total Products</h5>
-							<h2 class="text-primary">00</h2>
+							<h5>Total Category</h5>
+							<h2 class="text-primary">${categoryList.size()}</h2>
 
 						</div>
 
 					</div>
 
+					<div class="col-md-3">
+
+						<div class="card p-3 text-center">
+
+							<h5>Total Products</h5>
+							<h2 class="text-success">${productList.size()}</h2>
+
+						</div>
+
+					</div>
 					<div class="col-md-3">
 
 						<div class="card p-3 text-center">
@@ -155,50 +176,37 @@ footer {
 						</div>
 
 					</div>
-
 					<div class="col-md-3">
 
 						<div class="card p-3 text-center">
 
 							<h5>Total Users</h5>
-							<h2 class="text-warning">000</h2>
+							<h2 class="text-warning">${userList.size()}</h2>
 
 						</div>
 
 					</div>
 
 					<div class="col-md-3">
-
 						<div class="card p-3 text-center">
-
 							<h5>Total Revenue</h5>
 							<h2 class="text-danger">0000</h2>
-
 						</div>
-
 					</div>
 
 				</div>
 
 			</div>
+			<!-- FOOTER -->
+			<footer class="text-center py-3 ">
 
+				<div class="container">
+
+					<p class="mb-0">© 2026 ArthSetu | Powered by ArthSetu Developers.</p>
+				</div>
+			</footer>
 		</div>
-
 	</div>
-
-	<!-- FOOTER -->
-
-	<footer class="text-center py-3 mt-4">
-
-		<div class="container">
-
-			<p class="mb-0">© 2026 SmartShop Admin Panel | Built with Spring
-				MVC</p>
-
-		</div>
-
-	</footer>
-
 	<!-- Bootstrap JS -->
 
 	<script

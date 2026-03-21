@@ -11,9 +11,10 @@
 	rel="stylesheet"
 	integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
 	crossorigin="anonymous">
-<link rel="stylesheet" href='<c:url value="/resources/css/style.css"/>' />
+<link rel="stylesheet" href='<c:url value="/resources/css/add.css"/>' />
 </head>
 <body>
+
 	<div class="main">
 	<div class="form-box">
 		<form action="AddProduct" method="post">
@@ -27,23 +28,23 @@
 					<td><input type="text" name="category" value="" ></td>
 				</tr>
 				<tr>
-					<td>Price</td>
+					<td>Price :- </td>
 					<td><input type="number" name="price" value="" ></td>
 				</tr>
 				<tr>
-					<td>Description</td>
-					<td><input type="number" name="description" value="" ></td>
+					<td>Description:- </td>
+					<td><input type="text" name="description" value="" ></td>
 				</tr>
 				<tr>
-					<td>Image</td>
-					<td><input type="image" name="image" value="" ></td>
+					<td>Image :- </td>
+					<td><input type="file" name="image" value="" ></td>
 				</tr>
 				<tr>
-					<td>Stock</td>
-					<td><input type="number" name="stock " value="" ></td>
+					<td>Stock :- </td>
+					<td><input type="text" name="stock" value="" ></td>
 				</tr>
 				<tr>
-					<td colspan="2" align="center">
+					<td colspan="2" align="center" >
 						<button class="btn">Add Product</button>
 					</td>
 				</tr>

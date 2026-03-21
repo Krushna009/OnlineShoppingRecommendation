@@ -12,4 +12,5 @@ public interface ProductServices
 	public boolean isDeleteProduct(int pid);
 	ProductModel getProductById(int pid);
 	List<ProductModel> getAllProduct();
+	List<ProductModel> getProductByCategory(String category);
 }	

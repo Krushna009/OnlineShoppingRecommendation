@@ -13,5 +13,5 @@ public interface ProductRepo
 	public boolean isDeleteProduct(int pid);
 	ProductModel getProductById(int pid);
 	List<ProductModel> getAllProduct();
-	
+	List<ProductModel> findAllCategory(String category);
 }
